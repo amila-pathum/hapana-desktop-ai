@@ -1,0 +1,63 @@
+HAPANA 2.0 — Desktop companion with local Ollama chat
+
+INSTALL / UPGRADE
+    Quit any earlier Hapana instance from its right-click menu.
+    Open a terminal in the folder containing the .deb file.
+    sudo apt install ./Hapana_Desktop_Pet_2.0.0_all.deb
+    hapana
+
+CHECK OLLAMA
+    The app uses the existing local Ollama installation:
+      http://127.0.0.1:11434/api/chat
+      model: llama3.2:3b
+      temperature: 0
+      num_predict: 500
+
+    Test the connection without opening the pet:
+      hapana --check-model
+
+    If Ollama is not running, start it (only if needed):
+      ollama serve
+
+    In a separate terminal, check the model:
+      ollama list
+    Download only if it is missing:
+      ollama pull llama3.2:3b
+
+    The existing chatbot.py and test_llama.py are independent and not changed.
+    Hapana communicates directly with the same Ollama server.
+    No new model download or Python requests package is needed.
+
+CONTROLS
+    Click: jump and open a chat window.
+    Enter: send. Shift+Enter: multiline prompt.
+    New conversation icon: clear conversation and model context.
+    Close chat window: hide it without losing the current conversation.
+    Drag: move the pet to another location.
+    Right-click: chat, walk, follow mouse, stay, system status, size,
+    walking speed, start at login, and quit.
+    The pet rests while chat is open and resumes when closed.
+    Conversation content is kept in memory until you quit or clear it.
+
+COMPATIBILITY
+    Requires Python 3.8+, GTK 3, X11/Xorg or XWayland.
+    On Ubuntu with Wayland, XWayland enables screen coordinates.
+    Some compositors may restrict window position or always-on-top.
+    If necessary, use an Ubuntu on Xorg session if available.
+    Check the session in a terminal: echo "$XDG_SESSION_TYPE"
+    Roaming is limited to the primary monitor.
+    Live desktop integration and actual model inference must be verified
+    on your computer. The Ollama streaming protocol was tested with a
+    local mock server.
+
+UNINSTALL
+    Disable Start when I log in from the pet's right-click menu, then quit.
+    sudo apt remove hapana
+    If it remains, remove ~/.config/autostart/hapana.desktop manually.
+
+PRIVACY
+    No cloud fallback, external API keys, remote requests, file access by AI,
+    command execution or automatic model downloads.
+    Chat is sent only to the loopback Ollama server at 127.0.0.1:11434.
+    The pet reads local pointer coordinates, CPU usage and available battery.
+    Only the optional autostart desktop entry persists in user settings.

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Hapana
+Comment=Your little desktop companion with offline Ollama chat
+Exec=hapana
+Icon=hapana
+Terminal=false
+Categories=Game;Amusement;
+StartupNotify=false
