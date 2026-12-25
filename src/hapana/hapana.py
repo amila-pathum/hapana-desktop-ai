@@ -67,7 +67,7 @@ def label(cr,txt,x,y,size,fill="white",bold=False):
     cr.set_font_size(size); color(cr,fill)
     ext=cr.text_extents(txt); cr.move_to(x-ext.x_bearing-ext.width/2,y); cr.show_text(txt)
 
-DEFAULT_SIZE=.60
+DEFAULT_SIZE=.42
 
 def geometry(s):
     # Keep the greeting text readable without making the pet itself larger.
@@ -343,7 +343,7 @@ class Pet(Gtk.Window):
         item("Say hello",lambda:self.say("Hello, human!"))
         item("System status",lambda:self.say(get_status(self.cpu_percent),6))
         size_menu=Gtk.Menu(); parent=Gtk.MenuItem(label="Pet size"); parent.set_submenu(size_menu); menu.append(parent)
-        for s,label_ in [(.42,"Tiny"),(.60,"Mini (default)"),(.80,"Small"),(1.,"Normal"),(1.5,"Large")]: item(label_,lambda s=s:self.resize_pet(s),size_menu)
+        for s,label_ in [(.42,"Tiny (default)"),(.60,"Mini"),(.80,"Small"),(1.,"Normal"),(1.5,"Large")]: item(label_,lambda s=s:self.resize_pet(s),size_menu)
         speed_menu=Gtk.Menu(); parent=Gtk.MenuItem(label="Walking speed"); parent.set_submenu(speed_menu); menu.append(parent)
         for v,label_ in [(26,"Relaxed"),(46,"Normal"),(80,"Fast")]: item(label_,lambda v=v:setattr(self,"speed",v),speed_menu)
         start=Gtk.CheckMenuItem(label="Start when I log in"); start.set_active(autostart_path().exists())
